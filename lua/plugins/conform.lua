@@ -1,5 +1,7 @@
 -- LSP servers that should do the formatting when attached to the buffer. When one is attached,
 -- conform formats with that server only (not the CLI formatters, not other LSPs).
+-- Speed: an LSP server keeps running, so formatting doesn't start a new process on every save
+-- the way a CLI formatter does (for oxfmt that was ~80 ms per save).
 -- Filled from `opts.lsp_formatters`, which other plugin files can add to (e.g. oxc.lua adds "oxfmt").
 local lsp_formatters = {}
 

@@ -3,6 +3,8 @@
 vim.g.oxlint_fix_on_save = true
 
 -- Asks the oxlint LSP to apply its fixes to the buffer, and waits until they are applied.
+-- Speed: this uses the oxlint LSP that's already running, instead of running the
+-- `oxlint --fix` CLI through conform, which started a new process on every save.
 ---@param bufnr integer
 local function oxlint_fix_before_save(bufnr)
   -- Not an oxlint project (no oxlint LSP on this file): nothing to do.
@@ -50,7 +52,9 @@ return {
             { "<leader>ce", "<Cmd>LspOxlintFixAll<CR>", desc = "Fix oxlint errors" },
           },
         },
-        -- oxfmt runs as an LSP so it stays running (no ~80 ms startup per save).
+        -- Speed: oxfmt runs as an LSP, not as a conform CLI formatter. The CLI started a new
+        -- oxfmt process on every save (~80 ms each, saves felt slow). The LSP starts once and
+        -- stays running, so formatting on save is fast.
         -- conform formats through it when it's attached (see the conform spec below).
         oxfmt = {
           -- Only attach in projects with an oxfmt config (same reason as oxlint).
