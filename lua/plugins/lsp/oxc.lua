@@ -14,13 +14,13 @@ local function oxlint_fix_before_save(bufnr)
   -- and can miss what you just typed.
   if client.server_capabilities.diagnosticProvider then
     client:request_sync("textDocument/diagnostic", {
-      textDocument = { uri = vim.uri_from_bufnr(bufnr) },
+      textDocument = { uri = vim.uri.from_buf(bufnr) },
     }, 500, bufnr)
   end
   -- Apply the fixes. request_sync waits, so the fixes are in the buffer before the file is written.
   client:request_sync("workspace/executeCommand", {
     command = "oxc.fixAll",
-    arguments = { { uri = vim.uri_from_bufnr(bufnr) } },
+    arguments = { { uri = vim.uri.from_buf(bufnr) } },
   }, 500, bufnr)
 end
 
@@ -42,7 +42,7 @@ return {
               client:exec_cmd({
                 title = "Apply Oxlint automatic fixes",
                 command = "oxc.fixAll",
-                arguments = { { uri = vim.uri_from_bufnr(bufnr) } },
+                arguments = { { uri = vim.uri.from_buf(bufnr) } },
               })
             end, { desc = "Apply Oxlint automatic fixes" })
           end,
