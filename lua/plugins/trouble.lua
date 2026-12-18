@@ -20,7 +20,7 @@ return {
         "[q",
         function()
           if require("trouble").is_open() then
-            require("trouble").prev({ skip_groups = true, jump = true })
+            require("trouble").prev({ jump = true })
           else
             local ok, err = pcall(vim.cmd.cprev)
             if not ok then
@@ -34,7 +34,7 @@ return {
         "]q",
         function()
           if require("trouble").is_open() then
-            require("trouble").next({ skip_groups = true, jump = true })
+            require("trouble").next({ jump = true })
           else
             local ok, err = pcall(vim.cmd.cnext)
             if not ok then
