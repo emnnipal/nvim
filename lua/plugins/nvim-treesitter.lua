@@ -11,7 +11,6 @@ return {
         "bash",
         "c",
         "css",
-        "diff",
         "html",
         "javascript",
         "jsdoc",
