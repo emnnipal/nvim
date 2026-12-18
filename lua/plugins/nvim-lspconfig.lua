@@ -101,7 +101,7 @@ return {
           if client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
             keymaps.map("<leader>ch", function()
               vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
-            end, { desc = "Toggle Inlay Hints", buffer = event.buf })
+            end, { desc = "Toggle Inlay Hints", buf = event.buf })
           end
         end,
       })

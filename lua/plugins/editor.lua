@@ -74,7 +74,7 @@ return {
             vim.keymap.set("n", "\\", function()
               require("which-key").show({ keys = "\\", mode = "n", buf = args.buf })
             end, {
-              buffer = args.buf,
+              buf = args.buf,
               nowait = true,
               desc = "which-key-trigger grug-far localleader",
             })

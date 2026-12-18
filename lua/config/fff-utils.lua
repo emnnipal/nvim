@@ -158,7 +158,7 @@ function M.setup_autocmds()
     pattern = { "fff_input", "fff_list", "fff_preview", "fff_file_info" },
     callback = function(args)
       vim.keymap.set({ "n", "i" }, "<a-p>", M.toggle_preview, {
-        buffer = args.buf,
+        buf = args.buf,
         silent = true,
         desc = "Toggle FFF preview",
       })
@@ -166,7 +166,7 @@ function M.setup_autocmds()
       vim.keymap.set("n", "J", function()
         M.move_results(10)
       end, {
-        buffer = args.buf,
+        buf = args.buf,
         silent = true,
         desc = "Move down 10 FFF results",
       })
@@ -174,7 +174,7 @@ function M.setup_autocmds()
       vim.keymap.set("n", "K", function()
         M.move_results(-10)
       end, {
-        buffer = args.buf,
+        buf = args.buf,
         silent = true,
         desc = "Move up 10 FFF results",
       })
@@ -182,7 +182,7 @@ function M.setup_autocmds()
       vim.keymap.set("n", "g", function()
         M.move_to_edge("first")
       end, {
-        buffer = args.buf,
+        buf = args.buf,
         silent = true,
         desc = "Move to first FFF result",
       })
@@ -190,7 +190,7 @@ function M.setup_autocmds()
       vim.keymap.set("n", "G", function()
         M.move_to_edge("last")
       end, {
-        buffer = args.buf,
+        buf = args.buf,
         silent = true,
         desc = "Move to last FFF result",
       })
@@ -199,7 +199,7 @@ function M.setup_autocmds()
         vim.keymap.set("n", "Y", function()
           copy_selected_path(false)
         end, {
-          buffer = args.buf,
+          buf = args.buf,
           silent = true,
           desc = "Copy absolute FFF path to clipboard",
         })
@@ -207,7 +207,7 @@ function M.setup_autocmds()
         vim.keymap.set("n", "<C-o>", function()
           copy_selected_path(true)
         end, {
-          buffer = args.buf,
+          buf = args.buf,
           silent = true,
           desc = "Copy relative FFF path to clipboard",
         })

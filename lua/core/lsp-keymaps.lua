@@ -51,7 +51,7 @@ end
 --  then
 --    vim.api.nvim_create_autocmd("BufWritePre", {
 --      group = vim.api.nvim_create_augroup("my.lsp", { clear = false }),
---      buffer = args.buf,
+--      buf = args.buf,
 --      callback = function()
 --        vim.lsp.buf.format({ bufnr = args.buf, id = client.id, timeout_ms = 1000 })
 --      end,
@@ -162,7 +162,7 @@ function M.register_keymaps(keys, buffer)
     end
 
     if buffer then
-      options.buffer = buffer
+      options.buf = buffer
     end
     M.map(key, func, options)
   end
