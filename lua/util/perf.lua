@@ -2,7 +2,7 @@
 local M = {}
 
 function M.start()
-  M.start_time = vim.loop.hrtime()
+  M.start_time = vim.uv.hrtime()
 end
 
 function M.print_elapsed(label)
@@ -11,7 +11,7 @@ function M.print_elapsed(label)
     return
   end
 
-  local elapsed_time = (vim.loop.hrtime() - M.start_time) / 1e6 -- Convert to ms
+  local elapsed_time = (vim.uv.hrtime() - M.start_time) / 1e6 -- Convert to ms
   print(string.format("[Perf] %s: %.3fms", label, elapsed_time))
 end
 
