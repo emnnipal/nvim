@@ -29,6 +29,11 @@ vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" }
 --  See `:help hlsearch`
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
+-- Disable Neovim 0.13's built-in multicursor `Q` (we use multicursor.nvim instead).
+-- Our `Q` mapping in multicursor.nvim's keymap layer (lua/plugins/multicursor.lua) still
+-- works while its cursors are active.
+vim.keymap.set({ "n", "x" }, "Q", "<Nop>")
+
 -- Diagnostic keymaps
 vim.keymap.set("n", "<leader>xl", vim.diagnostic.setloclist, { desc = "Open diagnostic Quickfix list" })
 
