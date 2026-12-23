@@ -20,6 +20,10 @@ vim.o.showcmd = false -- Hide key presses showing in command line
 
 -- Avoid hit-enter pauses while preserving message history and progress updates.
 vim.opt.messagesopt = "wait:0,history:500,progress:c"
+-- `wait:0` hides multi-line output (e.g. `:messages`) in the legacy message UI, so use the new one,
+-- which shows it without a "Press ENTER" prompt. Experimental, see `:help ui2`.
+-- Not guarded with pcall on purpose: if an update moves or removes it, fail loudly so this gets revisited.
+require("vim._core.ui2").enable({})
 
 -- Fix for random alt key presses when pressing esc key if neovim is within tmux.
 vim.o.ttimeoutlen = 0
